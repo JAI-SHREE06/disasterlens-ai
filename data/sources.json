@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Demo TN SDMA Alerts",
+    "domain": "demo-tnsdma.example",
+    "source_type": "official",
+    "reliability_score": 0.92,
+    "notes": "Demo data placeholder representing a state disaster management authority bulletin."
+  },
+  {
+    "name": "Demo IMD Chennai Bulletin",
+    "domain": "demo-imd-chennai.example",
+    "source_type": "official",
+    "reliability_score": 0.9,
+    "notes": "Demo data placeholder representing a regional meteorological bulletin."
+  },
+  {
+    "name": "Demo Chennai Metro Rail Ops",
+    "domain": "demo-cmrl.example",
+    "source_type": "official",
+    "reliability_score": 0.88,
+    "notes": "Demo data placeholder representing transit operations advisories."
+  },
+  {
+    "name": "Demo Madras Chronicle",
+    "domain": "demo-madraschronicle.example",
+    "source_type": "news",
+    "reliability_score": 0.72,
+    "notes": "Demo data placeholder representing a local newsroom desk."
+  },
+  {
+    "name": "Demo South Daily",
+    "domain": "demo-southdaily.example",
+    "source_type": "news",
+    "reliability_score": 0.68,
+    "notes": "Demo data placeholder representing a regional newspaper."
+  },
+  {
+    "name": "Demo Verified Volunteer",
+    "domain": "demo-volunteer.example",
+    "source_type": "citizen",
+    "reliability_score": 0.62,
+    "notes": "Demo data citizen volunteer account submitting field observations."
+  },
+  {
+    "name": "Demo Citizen Witness",
+    "domain": "demo-citizen.example",
+    "source_type": "citizen",
+    "reliability_score": 0.5,
+    "notes": "Demo data general citizen reporter."
+  },
+  {
+    "name": "Demo Social Forward Network",
+    "domain": "demo-social-forward.example",
+    "source_type": "social",
+    "reliability_score": 0.3,
+    "notes": "Demo data unattributed messaging forwards and social reposts."
+  },
+  {
+    "name": "Demo Viral Channel",
+    "domain": "demo-viral-feed.example",
+    "source_type": "social",
+    "reliability_score": 0.25,
+    "notes": "Demo data high-volume unverified social channel."
+  }
+]

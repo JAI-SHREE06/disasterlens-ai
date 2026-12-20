@@ -1,0 +1,32 @@
+[
+  {
+    "archive_id": "ARC-2015-CHENNAI-01",
+    "title": "Archived 2015 Chennai Airport Runway Waterlogging",
+    "year": 2015,
+    "event_type": "flood",
+    "location": "Meenambakkam, Chennai",
+    "phash": "ffd381818183c3ff",
+    "source_note": "Demo archive entry seeded for Media Déjà Vu detection.",
+    "data_origin": "demo"
+  },
+  {
+    "archive_id": "ARC-2019-MUMBAI-02",
+    "title": "Archived 2019 Urban Underpass Flooding",
+    "year": 2019,
+    "event_type": "flood",
+    "location": "Mumbai (misattributed in viral forwards)",
+    "phash": "c3c3e7e7818199ff",
+    "source_note": "Demo archive entry seeded for Media Déjà Vu detection.",
+    "data_origin": "demo"
+  },
+  {
+    "archive_id": "ARC-2023-MICHAUNG-03",
+    "title": "Archived Dec 2023 Velachery Boat Rescue Photo",
+    "year": 2023,
+    "event_type": "flood",
+    "location": "Velachery, Chennai",
+    "phash": "8f87c3e1e0f0f8f8",
+    "source_note": "Demo archive entry seeded for Media Déjà Vu detection.",
+    "data_origin": "demo"
+  }
+]

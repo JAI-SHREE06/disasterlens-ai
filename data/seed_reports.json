@@ -1,0 +1,749 @@
+{
+  "scenario": "Chennai Monsoon Flood Scenario",
+  "data_origin": "demo",
+  "description": "Synthetic demonstration dataset labelled Demo data. Includes an echo rumor repeated ~40 times across EN/TA/HI, a recycled 2023 photo, conflicting road-status reports, a rainfall-supported flood claim, an outdated road closure, and official-style demo alerts.",
+  "clusters": [
+    {
+      "key": "rain_supported_velachery",
+      "title": "Heavy waterlogging reported near Velachery Vijayanagar Junction",
+      "dna_fingerprint": "DNA-CH-7A4C21",
+      "status": "Corroborated",
+      "action_signal": "Act Now",
+      "credibility_score": 0.84,
+      "score_breakdown": {
+        "source_reliability": 0.82,
+        "supporting_evidence": 0.86,
+        "consistency": 0.84
+      },
+      "explanation": "Multiple distinct demo sources including an official-style bulletin and a witness-stamped field observation report waterlogging at Velachery. GeoTruth rainfall verification is ready to cross-check live Open-Meteo 72h totals in M3.",
+      "what_would_change": "If official alerts rescind the advisory or live Open-Meteo 72h rainfall shows minimal precipitation (< 2mm), this verdict would shift to Verify First.",
+      "primary_lat": 12.9784,
+      "primary_lon": 80.2209,
+      "event_type": "waterlogging",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "Supported",
+          "summary": "Demo TN SDMA advisory confirms ankle-to-knee waterlogging near Vijayanagar Junction.",
+          "details": {"source": "demo-tnsdma.example", "data_origin": "demo"}
+        },
+        {
+          "check_type": "geotruth_rain",
+          "result": "No data",
+          "summary": "Live Open-Meteo 72h rainfall check will execute automatically once GeoTruth is enabled in M3.",
+          "details": {"pending_milestone": "M3", "lat": 12.9784, "lon": 80.2209}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-tnsdma.example",
+          "account_handle": "@demo_tnsdma",
+          "language": "en",
+          "text": "Advisory: Heavy waterlogging reported near Velachery Vijayanagar Junction. Avoid low-lying stretches and use elevated corridors.",
+          "claimed_location": "Velachery, Chennai",
+          "lat": 12.9784,
+          "lon": 80.2209,
+          "hours_ago": 1.2,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-madraschronicle.example",
+          "account_handle": "@madras_desk",
+          "language": "en",
+          "text": "Commuters stranded as rainwater pools around Vijayanagar bus stand in Velachery. Pumps have been deployed.",
+          "claimed_location": "Velachery, Chennai",
+          "lat": 12.9779,
+          "lon": 80.2215,
+          "hours_ago": 0.9,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-volunteer.example",
+          "account_handle": "@chennai_vol_14",
+          "language": "ta",
+          "text": "வேளச்சேரி விஜயநகர் சந்திப்பில் கடும் மழைநீர் தேங்கியுள்ளது. வாகனங்கள் மெதுவாக செல்கின்றன.",
+          "claimed_location": "Velachery, Chennai",
+          "lat": 12.9788,
+          "lon": 80.2203,
+          "hours_ago": 0.5,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "rumor_dam_collapse",
+      "title": "Unverified claim: Chembarambakkam dam gate collapsed",
+      "dna_fingerprint": "DNA-CH-9F11E8",
+      "status": "Unverified",
+      "action_signal": "Don't Forward",
+      "credibility_score": 0.24,
+      "score_breakdown": {
+        "source_reliability": 0.28,
+        "supporting_evidence": 0.12,
+        "consistency": 0.36
+      },
+      "explanation": "40 forwarded messages repeat the same dam-collapse panic across English, Tamil, and Hindi, yet Echo Collapse traces them to a single unverified social origin with zero independent official or physical confirmation.",
+      "what_would_change": "An official bulletin from the water resources department or verified independent field reports with stamped media showing gate damage would trigger re-evaluation.",
+      "primary_lat": 13.0108,
+      "primary_lon": 80.0604,
+      "event_type": "flood",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "Not supported",
+          "summary": "No official dam-breach alert present in demo bulletins. Copy-only amplification does not count as independent confirmation.",
+          "details": {"independent_sources": 1, "echo_copies": 39, "data_origin": "demo"}
+        }
+      ],
+      "echo_template": {
+        "total_copies": 40,
+        "variants_en": [
+          "URGENT! Chembarambakkam dam gate just collapsed, massive flood entering Chennai in 30 minutes. Forward to all!",
+          "BREAKING: Chembarambakkam reservoir wall broke! Leave ground floor immediately and share this message.",
+          "Just heard Chembarambakkam dam gates failed completely. Water rushing toward Poonamallee and Adyar!",
+          "Forward fast!! Chembarambakkam dam breached right now, huge flood warning for Chennai."
+        ],
+        "variants_ta": [
+          "அவசரம்! செம்பரம்பாக்கம் அணை மதகு உடைந்துவிட்டது, சென்னைக்குள் வெள்ளம் வருகிறது. அனைவருக்கும் பகிரவும்!",
+          "உடனடி செய்தி: செம்பரம்பாக்கம் ஏரி சுவர் உடைப்பு, தாழ்வான பகுதிகளில் இருப்போர் வெளியேறவும்!",
+          "செம்பரம்பாக்கம் அணையின் கதவு உடைந்தது என தகவல். உடனே எல்லா குழுக்களுக்கும் அனுப்புங்கள்!"
+        ],
+        "variants_hi": [
+          "तुरंत सावधान! चेंबारामबक्कम बांध का गेट टूट गया है, चेन्नई में भयंकर बाढ़ आ रही है। सबको फॉरवर्ड करें!",
+          "ब्रेकिंग न्यूज़: चेंबारामबक्कम डैम की दीवार टूटी, 30 मिनट में पानी शहर में घुसेगा। तुरंत शेयर करें!"
+        ],
+        "claimed_location": "Chembarambakkam, Chennai",
+        "lat": 13.0108,
+        "lon": 80.0604
+      },
+      "reports": []
+    },
+    {
+      "key": "recycled_photo_madipakkam",
+      "title": "Boat rescue photo circulating as today's Madipakkam flood",
+      "dna_fingerprint": "DNA-CH-4D82B0",
+      "status": "Conflicting",
+      "action_signal": "Don't Forward",
+      "credibility_score": 0.31,
+      "score_breakdown": {
+        "source_reliability": 0.35,
+        "supporting_evidence": 0.18,
+        "consistency": 0.42
+      },
+      "explanation": "The attached rescue boat image matches an archived December 2023 flood photo (ARC-2023-MICHAUNG-03) via perceptual hash comparison. Media Déjà Vu flags this as likely recycled media.",
+      "what_would_change": "A new witness-stamped photo or video captured today with matching GPS coordinates in Madipakkam would clarify the current ground situation.",
+      "primary_lat": 12.9647,
+      "primary_lon": 80.1961,
+      "event_type": "flood",
+      "evidence": [
+        {
+          "check_type": "media_dejavu",
+          "result": "Flagged",
+          "summary": "Possible reuse detected: matches archived image ARC-2023-MICHAUNG-03 (Dec 2023 Velachery Boat Rescue Photo).",
+          "details": {"archive_id": "ARC-2023-MICHAUNG-03", "similarity": 0.94, "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-viral-feed.example",
+          "account_handle": "@breaking_chennai_now",
+          "language": "en",
+          "text": "Boats deployed right now in Madipakkam streets! Entire colony underwater. Need rescue immediately.",
+          "claimed_location": "Madipakkam, Chennai",
+          "lat": 12.9647,
+          "lon": 80.1961,
+          "hours_ago": 2.0,
+          "witness_stamped": false,
+          "is_echo_copy": false,
+          "archive_match_id": "ARC-2023-MICHAUNG-03"
+        },
+        {
+          "source_domain": "demo-citizen.example",
+          "account_handle": "@madipakkam_res",
+          "language": "en",
+          "text": "Is this photo from today or 2023 cyclone? Outside my lane there is ankle-deep rain, no boats here yet.",
+          "claimed_location": "Madipakkam, Chennai",
+          "lat": 12.9652,
+          "lon": 80.197,
+          "hours_ago": 1.4,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "conflicting_road_velachery",
+      "title": "Conflicting status: Velachery Main Road near Kaiveli",
+      "dna_fingerprint": "DNA-CH-2C55A9",
+      "status": "Conflicting",
+      "action_signal": "Don't Forward",
+      "credibility_score": 0.44,
+      "score_breakdown": {
+        "source_reliability": 0.55,
+        "supporting_evidence": 0.45,
+        "consistency": 0.25
+      },
+      "explanation": "Two recent reports give opposite status for the same stretch of Velachery Main Road: one reports it completely submerged and closed, while another reports traffic moving normally.",
+      "what_would_change": "A traffic police advisory or timestamped witness photo from Kaiveli signal would resolve the contradiction.",
+      "primary_lat": 12.9718,
+      "primary_lon": 80.2145,
+      "event_type": "road_closed",
+      "evidence": [
+        {
+          "check_type": "geotruth_place",
+          "result": "Flagged",
+          "summary": "Direct contradiction detected between two active road-status claim atoms at Kaiveli.",
+          "details": {"conflict": true, "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-citizen.example",
+          "account_handle": "@commuter_east",
+          "language": "en",
+          "text": "Velachery Main Road near Kaiveli is completely closed and flooded. Do not drive here.",
+          "claimed_location": "Kaiveli, Velachery, Chennai",
+          "lat": 12.9718,
+          "lon": 80.2145,
+          "hours_ago": 1.0,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-southdaily.example",
+          "account_handle": "@southdaily_traffic",
+          "language": "en",
+          "text": "Velachery Main Road near Kaiveli is open to two-way traffic with mild slowdown; water cleared near the median.",
+          "claimed_location": "Kaiveli, Velachery, Chennai",
+          "lat": 12.972,
+          "lon": 80.2148,
+          "hours_ago": 0.6,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "outdated_road_tnagar",
+      "title": "G.N. Chetty Road underpass closure (T. Nagar)",
+      "dna_fingerprint": "DNA-CH-6B31D4",
+      "status": "Outdated",
+      "action_signal": "Verify First",
+      "credibility_score": 0.52,
+      "score_breakdown": {
+        "source_reliability": 0.65,
+        "supporting_evidence": 0.45,
+        "consistency": 0.48
+      },
+      "explanation": "This road-closure claim is over 6 hours old and has expired under the road_closed staleness window. Treat current passability as unconfirmed.",
+      "what_would_change": "A fresh report within the last 6 hours or an official traffic clearance update would restore an active status.",
+      "primary_lat": 13.0418,
+      "primary_lon": 80.2341,
+      "event_type": "road_closed",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "Claim expired after 6-hour freshness window for road_closed events.",
+          "details": {"expiry_hours": 6, "age_hours": 9.5, "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-citizen.example",
+          "account_handle": "@tnagar_rider",
+          "language": "en",
+          "text": "G.N. Chetty Road underpass in T. Nagar is closed due to waterlogging. Take Anna Salai instead.",
+          "claimed_location": "T. Nagar, Chennai",
+          "lat": 13.0418,
+          "lon": 80.2341,
+          "hours_ago": 9.5,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-madraschronicle.example",
+          "account_handle": "@madras_city",
+          "language": "ta",
+          "text": "தி.நகர் ஜி.என். செட்டி சாலை சுரங்கப்பாதையில் மழைநீர் தேக்கம் காரணமாக போக்குவரத்து மாற்றம்.",
+          "claimed_location": "T. Nagar, Chennai",
+          "lat": 13.042,
+          "lon": 80.2345,
+          "hours_ago": 8.0,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "official_imd_rain_alert",
+      "title": "Demo IMD bulletin: heavy rainfall band over south Chennai",
+      "dna_fingerprint": "DNA-CH-1E90C3",
+      "status": "Corroborated",
+      "action_signal": "Act Now",
+      "credibility_score": 0.9,
+      "score_breakdown": {
+        "source_reliability": 0.91,
+        "supporting_evidence": 0.88,
+        "consistency": 0.92
+      },
+      "explanation": "Issued by two distinct demo official-style sources warning of persistent heavy rain across Adyar, Tambaram, and Pallikaranai over the next 24 hours.",
+      "what_would_change": "A revised meteorological bulletin downgrading the rainfall alert or dry radar observations would change this verdict.",
+      "primary_lat": 13.0067,
+      "primary_lon": 80.2565,
+      "event_type": "heavy_rain",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "Supported",
+          "summary": "Demo IMD Chennai bulletin reports active coastal rain band affecting south Chennai.",
+          "details": {"source": "demo-imd-chennai.example", "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-imd-chennai.example",
+          "account_handle": "@demo_imd_chennai",
+          "language": "en",
+          "text": "Demo Bulletin: Moderate to heavy rainfall expected over Adyar, Tambaram, and south Chennai during the next 12 hours.",
+          "claimed_location": "Adyar, Chennai",
+          "lat": 13.0067,
+          "lon": 80.2565,
+          "hours_ago": 1.8,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-tnsdma.example",
+          "account_handle": "@demo_tnsdma",
+          "language": "en",
+          "text": "Relief centres placed on standby in Adyar and Sholinganallur zones following heavy rain advisory.",
+          "claimed_location": "Adyar, Chennai",
+          "lat": 13.0055,
+          "lon": 80.2572,
+          "hours_ago": 1.5,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "unverified_power_outage_tambaram",
+      "title": "Reported power outage and shelter need in Tambaram East",
+      "dna_fingerprint": "DNA-CH-5A74F2",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.48,
+      "score_breakdown": {
+        "source_reliability": 0.5,
+        "supporting_evidence": 0.4,
+        "consistency": 0.58
+      },
+      "explanation": "Not enough evidence yet. One citizen report mentions a transformer trip and need for charging/lighting near Tambaram East, with no second independent source.",
+      "what_would_change": "A second distinct citizen or utility advisory confirming the outage would move this toward Act Now.",
+      "primary_lat": 12.9249,
+      "primary_lon": 80.1275,
+      "event_type": "power_outage",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "No utility outage notice available in demo dataset.",
+          "details": {"data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-citizen.example",
+          "account_handle": "@tambaram_west_help",
+          "language": "en",
+          "text": "Power outage near Tambaram East railway station since 2 hours. Senior citizens need emergency lights and drinking water.",
+          "claimed_location": "Tambaram East, Chennai",
+          "lat": 12.9249,
+          "lon": 80.1275,
+          "hours_ago": 2.1,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "cmrl_service_normal_annanagar",
+      "title": "Demo Metro Rail advisory: Green Line trains operating normally",
+      "dna_fingerprint": "DNA-CH-8C12E5",
+      "status": "Corroborated",
+      "action_signal": "Act Now",
+      "credibility_score": 0.87,
+      "score_breakdown": {
+        "source_reliability": 0.88,
+        "supporting_evidence": 0.84,
+        "consistency": 0.9
+      },
+      "explanation": "Official-style transit advisory and local newsroom desk both confirm Green Line metro services at Anna Nagar East remain operational despite surface rain.",
+      "what_would_change": "Any transit suspension advisory or power interruption affecting elevated stations would alter this verdict.",
+      "primary_lat": 13.085,
+      "primary_lon": 80.2101,
+      "event_type": "transit_update",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "Supported",
+          "summary": "Demo CMRL operations confirms Green Line running on schedule.",
+          "details": {"source": "demo-cmrl.example", "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-cmrl.example",
+          "account_handle": "@demo_cmrl",
+          "language": "en",
+          "text": "Demo Transit Update: Metro Green Line services through Anna Nagar are operating normally. Please use covered pedestrian exits.",
+          "claimed_location": "Anna Nagar, Chennai",
+          "lat": 13.085,
+          "lon": 80.2101,
+          "hours_ago": 0.8,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-southdaily.example",
+          "account_handle": "@southdaily_metro",
+          "language": "en",
+          "text": "Anna Nagar East metro station seeing steady commuter flow as rains slow road traffic.",
+          "claimed_location": "Anna Nagar, Chennai",
+          "lat": 13.0856,
+          "lon": 80.2109,
+          "hours_ago": 0.4,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "porur_medical_need",
+      "title": "Unverified request for drinking water and medicine in Porur",
+      "dna_fingerprint": "DNA-CH-3F66D1",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.45,
+      "score_breakdown": {
+        "source_reliability": 0.48,
+        "supporting_evidence": 0.35,
+        "consistency": 0.56
+      },
+      "explanation": "A single Hindi report requests drinking water and basic medicines near Porur lake road. No independent confirmation or stamped photo is attached yet.",
+      "what_would_change": "A volunteer check-in or second distinct local report with exact street landmark would raise confidence for dispatch.",
+      "primary_lat": 13.0382,
+      "primary_lon": 80.1565,
+      "event_type": "waterlogging",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "Awaiting volunteer verification or second independent source.",
+          "details": {"data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-citizen.example",
+          "account_handle": "@porur_family",
+          "language": "hi",
+          "text": "पोरूर झील रोड के पास जलभराव है, कुछ परिवारों को पीने का पानी और जरूरी दवाइयों की मदद चाहिए।",
+          "claimed_location": "Porur, Chennai",
+          "lat": 13.0382,
+          "lon": 80.1565,
+          "hours_ago": 1.7,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "marina_sea_rough",
+      "title": "High tide advisory near Marina Beach coastline",
+      "dna_fingerprint": "DNA-CH-0D29B7",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.54,
+      "score_breakdown": {
+        "source_reliability": 0.62,
+        "supporting_evidence": 0.42,
+        "consistency": 0.62
+      },
+      "explanation": "One local newsroom item advises avoiding the Marina Beach shoreline due to rough surf, awaiting a second independent or official coastal confirmation.",
+      "what_would_change": "A coastal authority advisory or witness-stamped shoreline report would upgrade this to Act Now.",
+      "primary_lat": 13.05,
+      "primary_lon": 80.2824,
+      "event_type": "cyclone",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "Pending independent coastal alert confirmation.",
+          "details": {"data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-madraschronicle.example",
+          "account_handle": "@madras_coast",
+          "language": "en",
+          "text": "Rough waves observed along Marina Beach service road; visitors asked to stay away from the shoreline.",
+          "claimed_location": "Marina Beach, Chennai",
+          "lat": 13.05,
+          "lon": 80.2824,
+          "hours_ago": 2.4,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "guindy_drain_clear",
+      "title": "Stormwater drain clearing underway near Guindy Industrial Estate",
+      "dna_fingerprint": "DNA-CH-7E40A1",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.58,
+      "score_breakdown": {
+        "source_reliability": 0.62,
+        "supporting_evidence": 0.52,
+        "consistency": 0.62
+      },
+      "explanation": "One witness-stamped volunteer report notes municipal crews clearing drains near Guindy. Awaiting independent confirmation.",
+      "what_would_change": "An official municipal update or second distinct source confirming traffic normalization.",
+      "primary_lat": 13.0067,
+      "primary_lon": 80.2206,
+      "event_type": "waterlogging",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "Single witness-stamped report; no official bulletin linked yet.",
+          "details": {"witness_stamped": true, "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-volunteer.example",
+          "account_handle": "@guindy_watch",
+          "language": "en",
+          "text": "Drainage crews actively pumping water near Guindy Industrial Estate entrance. Passable with care.",
+          "claimed_location": "Guindy, Chennai",
+          "lat": 13.0067,
+          "lon": 80.2206,
+          "hours_ago": 1.1,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "omr_shuttle_note",
+      "title": "Office shuttle delays reported on OMR Sholinganallur stretch",
+      "dna_fingerprint": "DNA-CH-4B18C9",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.49,
+      "score_breakdown": {
+        "source_reliability": 0.5,
+        "supporting_evidence": 0.4,
+        "consistency": 0.6
+      },
+      "explanation": "Two reports from the same social account note minor shuttle delays near Sholinganallur. Repeated posts from one account do not count as independent confirmations.",
+      "what_would_change": "A report from a distinct domain or verified commuter account would provide independent corroboration.",
+      "primary_lat": 12.901,
+      "primary_lon": 80.2279,
+      "event_type": "waterlogging",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "No data",
+          "summary": "Only 1 unique source account detected.",
+          "details": {"independent_sources": 1, "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-social-forward.example",
+          "account_handle": "@omr_commuter_01",
+          "language": "en",
+          "text": "Heavy traffic and water puddles causing 30-minute shuttle delays near Sholinganallur junction on OMR.",
+          "claimed_location": "Sholinganallur, Chennai",
+          "lat": 12.901,
+          "lon": 80.2279,
+          "hours_ago": 2.6,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-social-forward.example",
+          "account_handle": "@omr_commuter_01",
+          "language": "en",
+          "text": "Still stuck in shuttle queue near Sholinganallur OMR due to standing water near signal.",
+          "claimed_location": "Sholinganallur, Chennai",
+          "lat": 12.9012,
+          "lon": 80.2281,
+          "hours_ago": 2.3,
+          "witness_stamped": false,
+          "is_echo_copy": true
+        }
+      ]
+    },
+    {
+      "key": "mylapore_temple_street",
+      "title": "Minor waterlogging near Mylapore tank road",
+      "dna_fingerprint": "DNA-CH-2A93E6",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.51,
+      "score_breakdown": {
+        "source_reliability": 0.56,
+        "supporting_evidence": 0.42,
+        "consistency": 0.58
+      },
+      "explanation": "Single Tamil citizen report notes shallow waterlogging near Kapaleeshwarar tank road. Not enough evidence yet to issue an actionable alert.",
+      "what_would_change": "A second distinct local source or live rainfall check confirming heavy accumulation.",
+      "primary_lat": 13.0339,
+      "primary_lon": 80.2699,
+      "event_type": "waterlogging",
+      "evidence": [],
+      "reports": [
+        {
+          "source_domain": "demo-volunteer.example",
+          "account_handle": "@mylapore_vol",
+          "language": "ta",
+          "text": "மயிலாப்பூர் கோவில் குளம் பகுதியில் சிறிது மழைநீர் தேங்கியுள்ளது.",
+          "claimed_location": "Mylapore, Chennai",
+          "lat": 13.0339,
+          "lon": 80.2699,
+          "hours_ago": 1.9,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "avadi_shelter_open",
+      "title": "Demo community hall open as dry shelter in Avadi",
+      "dna_fingerprint": "DNA-CH-6D04B2",
+      "status": "Corroborated",
+      "action_signal": "Act Now",
+      "credibility_score": 0.85,
+      "score_breakdown": {
+        "source_reliability": 0.88,
+        "supporting_evidence": 0.82,
+        "consistency": 0.86
+      },
+      "explanation": "Both the demo state disaster bulletin and a local volunteer report confirm dry shelter capacity and drinking water availability at Avadi community hall.",
+      "what_would_change": "A capacity-full update or relocation notice from official or volunteer coordinators.",
+      "primary_lat": 13.1143,
+      "primary_lon": 80.1098,
+      "event_type": "shelter",
+      "evidence": [
+        {
+          "check_type": "official_alert",
+          "result": "Supported",
+          "summary": "Demo TN SDMA shelter directory lists Avadi community hall as active.",
+          "details": {"source": "demo-tnsdma.example", "data_origin": "demo"}
+        }
+      ],
+      "reports": [
+        {
+          "source_domain": "demo-tnsdma.example",
+          "account_handle": "@demo_tnsdma",
+          "language": "en",
+          "text": "Demo Relief Notice: Community hall in Avadi open for residents needing dry shelter and safe drinking water.",
+          "claimed_location": "Avadi, Chennai",
+          "lat": 13.1143,
+          "lon": 80.1098,
+          "hours_ago": 3.0,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        },
+        {
+          "source_domain": "demo-volunteer.example",
+          "account_handle": "@avadi_helpdesk",
+          "language": "en",
+          "text": "Volunteers on site at Avadi community hall; dry mats and water bottles available.",
+          "claimed_location": "Avadi, Chennai",
+          "lat": 13.1146,
+          "lon": 80.1102,
+          "hours_ago": 2.2,
+          "witness_stamped": true,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "saidapet_bridge_rumor_minor",
+      "title": "Unverified report of Saidapet bridge closure",
+      "dna_fingerprint": "DNA-CH-9A77C3",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.38,
+      "score_breakdown": {
+        "source_reliability": 0.3,
+        "supporting_evidence": 0.32,
+        "consistency": 0.54
+      },
+      "explanation": "Single unverified social post asks motorists to avoid Saidapet bridge. No official traffic advisory or stamped witness evidence confirms closure.",
+      "what_would_change": "A traffic police bulletin or two independent witness reports from Saidapet.",
+      "primary_lat": 13.0213,
+      "primary_lon": 80.2231,
+      "event_type": "road_closed",
+      "evidence": [],
+      "reports": [
+        {
+          "source_domain": "demo-social-forward.example",
+          "account_handle": "@chennai_buzz_99",
+          "language": "en",
+          "text": "Avoid Saidapet bridge, heard water is touching the road edge near Adyar river.",
+          "claimed_location": "Saidapet, Chennai",
+          "lat": 13.0213,
+          "lon": 80.2231,
+          "hours_ago": 3.4,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    },
+    {
+      "key": "egmore_station_help",
+      "title": "Passenger assistance desk active at Chennai Egmore station",
+      "dna_fingerprint": "DNA-CH-1B58F0",
+      "status": "Unverified",
+      "action_signal": "Verify First",
+      "credibility_score": 0.57,
+      "score_breakdown": {
+        "source_reliability": 0.68,
+        "supporting_evidence": 0.45,
+        "consistency": 0.6
+      },
+      "explanation": "Reported by one local newsroom desk; awaiting a second independent source or official railway confirmation.",
+      "what_would_change": "An official railway bulletin or stamped field report from Egmore station entrance.",
+      "primary_lat": 13.0784,
+      "primary_lon": 80.2611,
+      "event_type": "transit_update",
+      "evidence": [],
+      "reports": [
+        {
+          "source_domain": "demo-madraschronicle.example",
+          "account_handle": "@madras_rail",
+          "language": "en",
+          "text": "Help desk set up at Egmore station main concourse to assist rain-delayed suburban passengers.",
+          "claimed_location": "Egmore, Chennai",
+          "lat": 13.0784,
+          "lon": 80.2611,
+          "hours_ago": 1.6,
+          "witness_stamped": false,
+          "is_echo_copy": false
+        }
+      ]
+    }
+  ]
+}

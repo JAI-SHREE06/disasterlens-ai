@@ -1,0 +1,57 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: disasterlens-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-disasterlens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-disasterlens}
+      POSTGRES_DB: ${POSTGRES_DB:-disasterlens}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U disasterlens -d disasterlens"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: disasterlens-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://disasterlens:disasterlens@db:5432/disasterlens
+      DATA_DIR: /data
+      FAISS_INDEX_PATH: /data/faiss.index
+      UPLOADS_DIR: /data/uploads
+      ECHO_THRESHOLD: "0.75"
+      ENABLE_EXTERNAL_APIS: "true"
+      ENABLE_ML_MODELS: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      - hf_cache:/root/.cache/huggingface
+      - easyocr_cache:/root/.EasyOCR
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: disasterlens-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+
+volumes:
+  pgdata:
+  hf_cache:
+  easyocr_cache:
